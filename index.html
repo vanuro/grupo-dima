@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grupo DIMA</title>
+<meta name="claude:search" content="Página de Grupo DIMA, en Honduras: catálogo de casas, terrenos y apartamentos en venta y renta con filtro, fotos y ficha de cada propiedad, y formulario de contacto por servicio (inmobiliaria, construcción, asesoría y seguros) que arma un mensaje de WhatsApp. Azul marino, plateado y gris claro.">
+<meta name="description" content="Grupo DIMA: casas, terrenos y apartamentos en venta y renta, construcción, asesoría y seguros en Honduras.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap">
+<style>
+:root{--navy:#0a1020;--fondo:#eeeff3;--linea:#c3c8d8;--gris:#50586b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fondo);color:var(--navy);color-scheme:light;font:16px/1.55 Figtree,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.15;margin:0}h2{font-size:32px}p{margin:0}
+img{display:block;max-width:100%}a{color:inherit}
+.in{max-width:1080px;margin:auto;padding-inline:max(20px,4vw)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:8px 20px;border:0;border-radius:8px;background:var(--navy);color:#fff;font:600 16px Figtree,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn.wa{background:#0b6b4f}
+:focus-visible{outline:3px solid #6480c0;outline-offset:2px}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--navy);color:#fff;text-align:center;padding:26px 20px 28px}
+header img{width:150px;height:150px;margin:0 auto 10px;border-radius:50%;object-fit:cover}
+header h1{font-size:40px}header p{margin-top:4px}
+header nav{display:flex;gap:10px;justify-content:center;margin-top:20px}
+header nav a{flex:0 1 190px;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:8px;border:1px solid #aab3c8;text-decoration:none;font-weight:600}
+header nav a:first-child{background:#fff;color:var(--navy);border-color:#fff}
+</style>
+<header><img src="logo.jpg" alt="Logo de Grupo DIMA"><h1>Grupo DIMA</h1><p>Cuatro áreas, un mismo compromiso: cuidar tu patrimonio.</p><nav aria-label="Principal"><a href="#catalogo">Catálogo</a><a href="#contacto">Contacto</a></nav></header>
+
+<main id="home">
+<style>
+#catalogo{padding-block:36px 44px}
+.top{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-bottom:20px}
+.fil{display:flex;gap:8px}
+.fil button{font:600 16px Figtree,Arial,sans-serif;min-height:44px;padding:0 18px;border:2px solid var(--linea);border-radius:8px;background:#fff;color:var(--navy);cursor:pointer}
+.fil button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+#lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
+.card{background:#fff;border-radius:10px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.card>img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.sin{aspect-ratio:4/3;background:var(--navy);color:#fff;display:flex;align-items:end;padding:18px;font:30px/1.1 Marcellus,Georgia,serif}
+.card div:last-child{padding:16px 18px 20px}.card h3{font-size:26px;margin:2px 0 4px}
+.card .g{color:var(--gris);font-size:15px}.pr{font-size:20px;font-weight:600;margin-top:10px!important}
+@media(max-width:650px){.sin{aspect-ratio:3/1}}
+</style>
+<section class="in" id="catalogo"><div class="top"><h2>Catálogo</h2><div class="fil" role="group" aria-label="Filtrar"><button id="f-todo" data-f="" aria-pressed="true">Todo</button><button id="f-venta" data-f="Venta" aria-pressed="false">Venta</button><button id="f-renta" data-f="Renta" aria-pressed="false">Renta</button></div></div><div id="lista"></div></section>
+
+<style>
+.con{border-top:1px solid var(--linea);padding-block:40px 56px}.con .f{max-width:600px;margin:auto;padding-inline:20px}
+.con h2{margin-bottom:10px}
+fieldset{border:0;padding:0;margin:20px 0 0}legend{font:24px/1.3 Marcellus,Georgia,serif;padding:0;margin-bottom:8px}
+.op{display:flex;align-items:center;gap:16px;background:#fff;border:2px solid var(--linea);border-radius:10px;padding:11px 18px;margin-bottom:9px;cursor:pointer;font-weight:600}
+.op:has(:checked){border-color:var(--navy)}.op input{flex:none;width:16px;height:16px;margin:0;accent-color:var(--navy)}
+.op small{display:block;font-weight:400;font-size:14px;color:var(--gris)}
+.ca{display:block;font-weight:600;margin-top:16px}
+.ca input,.ca select,.ca textarea{display:block;width:100%;min-height:50px;margin-top:5px;padding:10px 12px;border:1px solid var(--linea);border-radius:8px;background:#fff;color:var(--navy);font:500 16px Figtree,Arial,sans-serif}
+.ca textarea{min-height:100px}.ca:has(:disabled){display:none}
+form .btn{margin-top:26px}
+#res{background:#fff;border-radius:10px;padding:18px;margin-top:22px}#res h2{font-size:25px}#res p{white-space:pre-line;margin-bottom:18px;overflow-wrap:anywhere}
+</style>
+<section class="con" id="contacto"><div class="f"><h2>Contacto</h2><p>Somos una empresa de administración inmobiliaria con sede en Tegucigalpa y cobertura en todo Honduras. Cuéntanos qué necesitas y te atendemos por WhatsApp.</p>
+<form id="form"><fieldset><legend>¿Qué servicio deseas?</legend>
+<label class="op"><input type="radio" name="s" id="s-inmobiliaria" value="Inmobiliaria" required><span>Inmobiliaria<small>Compra, venta, alquiler y administración</small></span></label>
+<label class="op"><input type="radio" name="s" id="s-construccion" value="Construcción"><span>Construcción<small>Obras, remodelaciones y mejoras</small></span></label>
+<label class="op"><input type="radio" name="s" id="s-asesoria" value="Asesoría"><span>Asesoría<small>Orientación sobre tu propiedad</small></span></label>
+<label class="op"><input type="radio" name="s" id="s-seguros" value="Seguros"><span>Seguros<small>Protección para tu patrimonio</small></span></label></fieldset>
+<div id="extra"></div>
+<label class="ca">Nombre completo<input id="c-nombre" autocomplete="name" required></label>
+<label class="ca">Teléfono<input id="c-tel" type="tel" autocomplete="tel" required></label>
+<label class="ca">Ciudad donde vives<input id="c-ciudad" required></label>
+<label class="ca">Algo más que debamos saber (opcional)<textarea id="c-mas"></textarea></label>
+<button class="btn" id="ver">Ver mi resumen</button></form>
+<div id="res" hidden><h2>Revisa tu resumen</h2><p id="txt"></p><a class="btn wa" id="wa" href="#contacto">Enviar por WhatsApp</a></div></div></section>
+</main>
+
+<style>
+.vuelve{display:inline-flex;align-items:center;min-height:48px;margin-top:10px;font-weight:600}
+.cab{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:end;padding:4px 0 20px}
+.cab h2{font-size:clamp(40px,7vw,60px)}.cab .n{font:clamp(32px,5vw,42px)/1.1 Marcellus,Georgia,serif}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-inline:max(20px,4vw);scroll-padding-inline:max(20px,4vw)}
+.gal figure{flex:none;margin:0;scroll-snap-align:start}
+.gal img{height:clamp(300px,58vh,540px);width:auto;max-width:84vw;object-fit:cover;border-radius:10px}
+.gal figcaption{padding:7px 2px;font-size:15px;color:var(--gris)}
+.ctl{display:flex;gap:8px;padding-top:4px}.ctl button{width:48px;height:48px;font-size:20px;border:2px solid var(--linea);border-radius:8px;background:#fff;color:var(--navy);cursor:pointer}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 24px;margin:24px 0}
+dl div{border-top:1px solid var(--linea);padding:12px 0 15px}dt{font-size:15px;color:var(--gris)}dd{margin:0;font-size:19px;font-weight:600;line-height:1.3}
+#ficha .wa{max-width:420px;margin-bottom:48px}
+footer{background:var(--navy);color:#fff;padding-block:26px;font-size:15px}footer .in{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between}footer a{min-height:44px;display:inline-flex;align-items:center}
+</style>
+<main id="ficha" hidden></main>
+<footer><div class="in" id="pie"></div></footer>
+
+<script src="datos.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const wa=t=>`https://wa.me/${DIMA.whatsapp}?text=${encodeURIComponent(t)}`;
+$('pie').innerHTML=`<span>${E(DIMA.nombre)}<br>${E(DIMA.telefono)}</span><a href="https://www.instagram.com/${E(DIMA.instagram)}/">@${E(DIMA.instagram)}</a>`;
+
+const lista=f=>{$('lista').innerHTML=PROPIEDADES.filter(p=>!f||p.operacion===f).map(p=>`<a class="card" href="#${E(p.id)}">${p.fotos.length?`<img loading="lazy" src="${E(p.fotos[0][0])}" alt="${E(p.fotos[0][1])}">`:`<div class="sin">${E(p.tipo)}</div>`}<div><p class="g">${E(p.tipo+' en '+p.operacion.toLowerCase())}</p><h3>${E(p.nombre)}</h3><p>${p.lugar?E(p.lugar)+'<br>':''}${E(p.resumen)}</p><p class="pr">${E(p.estado||p.precio+' '+(p.periodo||''))}</p></div></a>`).join('')};
+document.querySelectorAll('.fil button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.fil button').forEach(x=>x.setAttribute('aria-pressed',x===b));lista(b.dataset.f)}));
+
+// Preguntas de cada servicio: [pregunta, opciones]; sin opciones es texto libre
+const Q={
+ 'Inmobiliaria':[['Qué deseas hacer',['Comprar','Alquilar','Vender','Poner en alquiler','Que administren mi propiedad']],['Tipo de propiedad',['Casa','Apartamento','Terreno','Local comercial','Oficina']],['Colonia, zona o ciudad de la propiedad'],['Habitaciones',['1','2','3','4 o más']],['Baños',['1','2','3 o más']],['Parqueos',['No necesito','1','2','3 o más']],['Presupuesto o precio aproximado (con moneda)',null,true]],
+ 'Construcción':[['Tipo de trabajo',['Obra nueva','Remodelación','Ampliación','Reparación o mantenimiento','Diseño y planos']],['Tipo de propiedad',['Casa','Apartamento','Local u oficina','Terreno']],['Ubicación de la obra'],['Cuándo quieres empezar',['Lo antes posible','En 1 a 3 meses','En más de 3 meses']]],
+ 'Asesoría':[['Tema',['Compra o venta','Escrituras y trámites','Avalúo','Financiamiento','Alquileres','Otro']],['Cómo prefieres la atención',['En persona','Videollamada','Llamada','WhatsApp']]],
+ 'Seguros':[['Tipo de seguro',['Vida','Gastos médicos','Vehículo','Hogar','Incendio','Negocio','Otro']],['Para quién',['Para mí','Para mi familia','Para mi empresa']]]
+};
+const serv=()=>document.querySelector('[name=s]:checked')?.value;
+const extra=()=>{$('extra').innerHTML=(Q[serv()]||[]).map((q,i)=>`<label class="ca">${q[0]}${q[1]?`<select id="q${i}" required><option value="">Selecciona</option>${q[1].map(o=>`<option>${o}</option>`).join('')}</select>`:`<input id="q${i}"${q[2]?'':' required'}>`}</label>`).join('')};
+const terreno=()=>{if(serv()==='Inmobiliaria')['q3','q4','q5'].forEach(i=>$(i).disabled=!['','Casa','Apartamento'].includes($('q1').value))};
+document.querySelectorAll('[name=s]').forEach(r=>r.addEventListener('input',extra));
+$('form').addEventListener('input',()=>{$('res').hidden=true;terreno()});
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const l=['Hola, Grupo DIMA. Quiero información.','','Servicio: '+serv()];
+  Q[serv()].forEach((q,i)=>{const c=$('q'+i);if(!c.disabled&&c.value.trim())l.push(q[0]+': '+c.value)});
+  l.push('Nombre: '+$('c-nombre').value,'Teléfono: '+$('c-tel').value,'Ciudad: '+$('c-ciudad').value);
+  if($('c-mas').value.trim())l.push('Comentarios: '+$('c-mas').value.trim());
+  $('txt').textContent=l.join('\n');$('wa').href=wa(l.join('\n'));$('res').hidden=false;$('res').scrollIntoView({block:'nearest'});
+});
+
+const ruta=()=>{
+  const h=location.hash.slice(1), p=PROPIEDADES.find(x=>x.id===h);
+  $('home').hidden=!!p;$('ficha').hidden=!p;
+  if(!p){if(h)$(h)?.scrollIntoView();return}
+  $('ficha').innerHTML=`<div class="in"><a class="vuelve" href="#catalogo">← Catálogo</a><div class="cab"><div><p>${E(p.tipo)} en ${E(p.operacion.toLowerCase())}${p.lugar?', '+E(p.lugar):''}</p><h2>${E(p.nombre)}</h2></div><div><div class="n">${E(p.estado||p.precio)}</div><p>${p.estado?'':E(p.periodo)}${p.antes?`Antes <s>${E(p.antes)}</s>`:''}</p></div></div></div>
+  ${p.fotos.length?`<div class="gal" id="gal" tabindex="0" aria-label="Fotos">${p.fotos.map(f=>`<figure><img src="${E(f[0])}" alt="${E(f[1])}"><figcaption>${E(f[1])}</figcaption></figure>`).join('')}</div>`:''}
+  <div class="in">${p.fotos.length?'<div class="ctl"><button id="ant" aria-label="Foto anterior">←</button><button id="sig" aria-label="Foto siguiente">→</button></div>':''}<dl>${p.datos.map(d=>`<div><dt>${E(d[0])}</dt><dd>${E(d[1])}</dd></div>`).join('')}</dl><a class="btn wa" href="${E(wa(p.estado?`Hola, Grupo DIMA. Busco una propiedad parecida a ${p.nombre}.`:`Hola, Grupo DIMA. Me interesa ${p.nombre} (${p.tipo} en ${p.operacion.toLowerCase()}).`))}">${p.estado?'Busco una parecida':'Preguntar por WhatsApp'}</a></div>`;
+  const g=$('gal');
+  if(g){const m=d=>g.scrollBy({left:d*g.clientWidth*.8,behavior:'smooth'});$('ant').onclick=()=>m(-1);$('sig').onclick=()=>m(1);g.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();m(d)}}}
+  $('ficha').scrollIntoView();
+};
+lista('');addEventListener('hashchange',ruta);ruta();
+}
+</script>
+</body>
+</html>
