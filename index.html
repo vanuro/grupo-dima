@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Grupo DIMA</title>
-<meta name="claude:search" content="Página de Grupo DIMA, en Honduras: catálogo de casas, terrenos y apartamentos en venta y renta con filtro, fotos y ficha de cada propiedad, y formulario de contacto por servicio (inmobiliaria, construcción, asesoría y seguros) que arma un mensaje de WhatsApp. Azul marino, plateado y gris claro.">
+<meta name="claude:search" content="Página de Grupo DIMA, en Honduras: cuatro divisiones con su emblema: inmobiliaria con catálogo de venta y renta, seguros, construcción y asesoría; y formulario de contacto por servicio (inmobiliaria, construcción, asesoría y seguros) que arma un mensaje de WhatsApp. Azul marino, plateado y gris claro.">
 <meta name="description" content="Grupo DIMA: casas, terrenos y apartamentos en venta y renta, construcción, asesoría y seguros en Honduras.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap">
 <style>
@@ -22,16 +22,31 @@ img{display:block;max-width:100%}a{color:inherit}
 </head>
 <body>
 <style>
-header{background:var(--navy);color:#fff;text-align:center;padding:26px 20px 28px}
+header{background:var(--navy);color:#fff;text-align:center;padding:26px 20px 28px;border-bottom:12px solid var(--linea)}
 header img{width:150px;height:150px;margin:0 auto 10px;border-radius:50%;object-fit:cover}
 header h1{font-size:40px}header p{margin-top:4px}
-header nav{display:flex;gap:10px;justify-content:center;margin-top:20px}
-header nav a{flex:0 1 190px;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:8px;border:1px solid #aab3c8;text-decoration:none;font-weight:600}
-header nav a:first-child{background:#fff;color:var(--navy);border-color:#fff}
+header nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:860px;margin:22px auto 0}@media(min-width:700px){header nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+header nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:64px;padding:10px;border-radius:8px;border:1px solid #5b6783;text-decoration:none;font-weight:600}
+header nav img{width:64px;height:64px;margin:0;border-radius:0;mix-blend-mode:lighten}
+header nav a:hover{border-color:#fff}
+header nav .c{grid-column:1/-1;background:#fff;color:var(--navy);border-color:#fff;min-height:50px}
+header nav a:not(:has(img)):not(.c){font-size:16px}
 </style>
-<header><img src="logo.jpg" alt="Logo de Grupo DIMA"><h1>Grupo DIMA</h1><p>Cuatro áreas, un mismo compromiso: cuidar tu patrimonio.</p><nav aria-label="Principal"><a href="#catalogo">Catálogo</a><a href="#contacto">Contacto</a></nav></header>
+<header><img src="logo.jpg" alt="Logo de Grupo DIMA"><h1>Grupo DIMA</h1><p>Cuatro áreas, un mismo compromiso: cuidar tu patrimonio.</p><nav aria-label="Divisiones"><a href="#inmobiliaria"><img src="emblema-inmobiliaria.jpg" alt="">Inmobiliaria</a><a href="#seguros"><img src="emblema-seguros.jpg" alt="">Seguros</a><a href="#construccion"><img src="emblema-construccion.jpg" alt="">Construcción</a><a href="#asesoria">Asesoría</a><a class="c" href="#contacto">Contacto</a></nav></header>
 
 <main id="home">
+<style>
+.dv{background:var(--navy);color:#fff}
+.dv .in{display:flex;align-items:center;gap:18px;min-height:124px;padding-block:16px}
+.dv img{width:92px;height:92px;flex:none;mix-blend-mode:lighten}
+.dv h2{font-size:clamp(32px,5vw,44px)}.dv p{color:#d5dae6}
+.cu{padding-block:32px 48px}.cl{background:#fff}
+.lis{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:0 28px}
+.lis li{border-top:1px solid var(--linea);padding:15px 0 17px}
+.lis b{display:block;font:400 23px/1.2 Marcellus,Georgia,serif}.lis span{color:var(--gris)}
+.cu .btn{max-width:420px}
+</style>
+<div class="dv" id="inmobiliaria"><div class="in"><img src="emblema-inmobiliaria.jpg" alt=""><div><h2>Inmobiliaria</h2><p>Compra, venta, alquiler y administración</p></div></div></div>
 <style>
 #catalogo{padding-block:36px 44px}
 .top{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-bottom:20px}
@@ -46,10 +61,19 @@ header nav a:first-child{background:#fff;color:var(--navy);border-color:#fff}
 .card .g{color:var(--gris);font-size:15px}.pr{font-size:20px;font-weight:600;margin-top:10px!important}
 @media(max-width:650px){.sin{aspect-ratio:3/1}}
 </style>
-<section class="in" id="catalogo"><div class="top"><h2>Catálogo</h2><div class="fil" role="group" aria-label="Filtrar"><button id="f-todo" data-f="" aria-pressed="true">Todo</button><button id="f-venta" data-f="Venta" aria-pressed="false">Venta</button><button id="f-renta" data-f="Renta" aria-pressed="false">Renta</button></div></div><div id="lista"></div></section>
+<section class="in" id="catalogo"><div class="top"><h3 style="font-size:28px">Catálogo</h3><div class="fil" role="group" aria-label="Filtrar"><button id="f-todo" data-f="" aria-pressed="true">Todo</button><button id="f-venta" data-f="Venta" aria-pressed="false">Venta</button><button id="f-renta" data-f="Renta" aria-pressed="false">Renta</button></div></div><div id="lista"></div></section>
+
+<div class="dv" id="seguros"><div class="in"><img src="emblema-seguros.jpg" alt=""><div><h2>Seguros</h2><p>Con Dilcia Maldonado, corredora de seguros</p></div></div></div>
+<section class="cl"><div class="in cu"><ul class="lis" id="segs"></ul><a class="btn" href="#contacto" data-s="s-seguros">Cotizar un seguro</a></div></section>
+
+<div class="dv" id="construccion"><div class="in"><img src="emblema-construccion.jpg" alt=""><div><h2>Construcción</h2><p>Obras, remodelaciones y mejoras</p></div></div></div>
+<section class="in cu"><ul class="lis"><li><b>Diseño</b><span>Planos y presupuesto</span></li><li><b>Permisos</b><span>Trámites y licencias</span></li><li><b>Obra</b><span>Ejecución con control</span></li><li><b>Entrega</b><span>Tu proyecto, listo</span></li></ul><a class="btn" href="#contacto" data-s="s-construccion">Consultar por una obra</a></section>
+
+<div class="dv" id="asesoria"><div class="in"><div><h2>Asesoría</h2><p>Orientación sobre tu propiedad</p></div></div></div>
+<section class="cl"><div class="in cu"><ul class="lis"><li><b>Compra o venta</b></li><li><b>Escrituras y trámites</b></li><li><b>Avalúo</b></li><li><b>Financiamiento</b></li><li><b>Alquileres</b></li></ul><a class="btn" href="#contacto" data-s="s-asesoria">Pedir asesoría</a></div></section>
 
 <style>
-.con{border-top:1px solid var(--linea);padding-block:40px 56px}.con .f{max-width:600px;margin:auto;padding-inline:20px}
+.con{border-top:10px solid var(--navy);padding-block:40px 56px}.con .f{max-width:600px;margin:auto;padding-inline:20px}
 .con h2{margin-bottom:10px}
 fieldset{border:0;padding:0;margin:20px 0 0}legend{font:24px/1.3 Marcellus,Georgia,serif;padding:0;margin-bottom:8px}
 .op{display:flex;align-items:center;gap:16px;background:#fff;border:2px solid var(--linea);border-radius:10px;padding:11px 18px;margin-bottom:9px;cursor:pointer;font-weight:600}
@@ -108,12 +132,14 @@ const Q={
  'Inmobiliaria':[['Qué deseas hacer',['Comprar','Alquilar','Vender','Poner en alquiler','Que administren mi propiedad']],['Tipo de propiedad',['Casa','Apartamento','Terreno','Local comercial','Oficina']],['Colonia, zona o ciudad de la propiedad'],['Habitaciones',['1','2','3','4 o más']],['Baños',['1','2','3 o más']],['Parqueos',['No necesito','1','2','3 o más']],['Presupuesto o precio aproximado (con moneda)',null,true]],
  'Construcción':[['Tipo de trabajo',['Obra nueva','Remodelación','Ampliación','Reparación o mantenimiento','Diseño y planos']],['Tipo de propiedad',['Casa','Apartamento','Local u oficina','Terreno']],['Ubicación de la obra'],['Cuándo quieres empezar',['Lo antes posible','En 1 a 3 meses','En más de 3 meses']]],
  'Asesoría':[['Tema',['Compra o venta','Escrituras y trámites','Avalúo','Financiamiento','Alquileres','Otro']],['Cómo prefieres la atención',['En persona','Videollamada','Llamada','WhatsApp']]],
- 'Seguros':[['Tipo de seguro',['Vida','Gastos médicos','Vehículo','Hogar','Incendio','Negocio','Otro']],['Para quién',['Para mí','Para mi familia','Para mi empresa']]]
+ 'Seguros':[['Tipo de seguro',['Vida','Gastos médicos','Accidentes personales','Vehículo','Hogar','Viaje','Incendio','Negocio','Otro']],['Para quién',['Para mí','Para mi familia','Para mi empresa']]]
 };
 const serv=()=>document.querySelector('[name=s]:checked')?.value;
 const extra=()=>{$('extra').innerHTML=(Q[serv()]||[]).map((q,i)=>`<label class="ca">${q[0]}${q[1]?`<select id="q${i}" required><option value="">Selecciona</option>${q[1].map(o=>`<option>${o}</option>`).join('')}</select>`:`<input id="q${i}"${q[2]?'':' required'}>`}</label>`).join('')};
 const terreno=()=>{if(serv()==='Inmobiliaria')['q3','q4','q5'].forEach(i=>$(i).disabled=!['','Casa','Apartamento'].includes($('q1').value))};
 document.querySelectorAll('[name=s]').forEach(r=>r.addEventListener('input',extra));
+$('segs').innerHTML=SEGUROS.map(s=>`<li><b>${E(s[0])}</b><span>${E(s[1])}</span></li>`).join('');
+document.querySelectorAll('[data-s]').forEach(a=>a.addEventListener('click',()=>{$(a.dataset.s).checked=true;$('res').hidden=true;extra()}));
 $('form').addEventListener('input',()=>{$('res').hidden=true;terreno()});
 $('form').addEventListener('submit',e=>{
   e.preventDefault();

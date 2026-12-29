@@ -17,6 +17,13 @@ const PROPIEDADES = [
     fotos: F("tres-rosas", [["fachada","Fachada y jardín"],["jardin","Jardín con fuente"],["casa","Casa de dos niveles"],["patio","Patio trasero"],["sala","Sala"],["sala-2","Sala con techo alto"],["kiosko","Kiosko con cocina"],["frente","Vista desde la entrada"]])
   },
   {
+    id: "lote-tres-rosas", nombre: "Lote Tres Rosas", tipo: "Terreno", operacion: "Venta",
+    lugar: "Zona Tres Rosas, Valle de Ángeles", precio: "Consultar precio",
+    resumen: "1,500 v² entre pinos, con servicios públicos",
+    datos: [["Área","1,500 v²"],["Frente","26 m"],["Fondo","36 m"],["Agua","Municipal"],["Servicios","Servicios públicos"]],
+    fotos: F("lote-tres-rosas", [["frente","Frente del lote"],["pinos","Pinos dentro del lote"],["calle","Calle junto al lote"]])
+  },
+  {
     id: "lomas-de-santa-lucia", nombre: "Lomas de Santa Lucía", tipo: "Terreno", operacion: "Venta",
     lugar: "Km 6, salida a Valle de Ángeles", precio: "L. 2,650,000",
     resumen: "Terreno en residencial, con vista a la montaña",
@@ -44,4 +51,14 @@ const PROPIEDADES = [
     datos: [["Habitaciones","5, cada una con baño"],["Niveles","2"],["Terreno","1,200 v²"],["Parqueo","4 vehículos"],["Agua","Caliente y cisterna"],["Mascotas","Bienvenidas"],["Contrato","Mínimo 1 año"],["Exterior","Kiosko, fogata y terraza"]],
     fotos: F("valle-verde", [["fachada","Fachada y patio de piedra"],["kiosko","Kiosko con mesas y hamacas"],["terraza","Terraza con vista al bosque"],["sala","Sala y comedor"],["cocina","Cocina"],["sala-familiar","Sala familiar"],["habitacion-1","Habitación con ventana al bosque"],["habitacion-2","Habitación"],["habitacion-3","Habitación con dos camas"],["fogata","Área de fogata"],["kiosko-jardin","Kiosko frente al jardín"]])
   }
+];
+
+// División de seguros: [nombre, detalle]
+const SEGUROS = [
+  ["Vida", "Con opción de gastos de escolaridad"],
+  ["Gastos médicos", "Para ti y tu familia"],
+  ["Accidentes personales", ""],
+  ["Auto", ""],
+  ["Hogar", "Con asistencia para mascotas en emergencia"],
+  ["Viaje", ""]
 ];
