@@ -38,6 +38,13 @@ const PROPIEDADES = [
     fotos: F("monte-real", [["vista","Vista general"],["muro","Muro y montaña al fondo"],["arboles","Árboles en el terreno"],["costado","Costado junto a la calle"],["calle","Frente desde la calle"]])
   },
   {
+    id: "torre-marie", nombre: "Torre Marie", tipo: "Apartamento", operacion: "Renta",
+    lugar: "Residencial Monte Verde, Tegucigalpa", precio: "L. 28,500", periodo: "al mes",
+    resumen: "3 habitaciones y 2 baños, totalmente amueblado",
+    datos: [["Área","86 m²"],["Habitaciones","3, con clóset"],["Baños","2 completos"],["Parqueo","2 techados"],["Interior","Sala, comedor y cocina"],["Muebles","Totalmente amueblado"],["Clima","Aire acondicionado"],["Además","Lavandería y bodega"],["Seguridad","Circuito cerrado"]],
+    fotos: F("torre-marie", [["habitacion","Habitación con clóset"],["cocina","Cocina equipada"],["estudio","Habitación o estudio"],["bano","Baño completo"],["vista","Vista de Tegucigalpa"]])
+  },
+  {
     id: "apartamento-renta", nombre: "Apartamento con piscina", tipo: "Apartamento", operacion: "Renta",
     lugar: "", precio: "$800", periodo: "al mes, con mantenimiento",
     resumen: "2 habitaciones y 2 baños completos",
